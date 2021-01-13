@@ -7,14 +7,14 @@ For this section, we're going to use the 16S rRNA gene sequences for the samples
 Start by looking at the start of each the FASTQ files. Do you remember the command for it? Since we have a zipped file use zcat and pipe the output to the command.
 
 ```
-$ cd /bioinf/home/your_username/marmic_NGS2020/day_1/
-$ zcat 4419_A_run634_TCAGACGA_S4_L001_R1_001.fastq.gz | {command}
+$ cd /bioinf/home/your_username/marmic_NGS2021/00.raw-data/
+$ zcat 4941_A_run684_GCGACCAT_S7_L001_R1_001.fastq.gz | {command}
 ```
 
 How would you count the sequences contained in the FASTQ file?
 
 ```
-$ zcat 4419_A_run634_TCAGACGA_S4_L001_R1_001.fastq.gz | {command}
+$ zcat 4941_A_run684_GCGACCAT_S7_L001_R1_001.fastq.gz | {command}
 ```
 
 ### 2.2 Quality checking
@@ -47,8 +47,8 @@ There's going to be a bunch of steps here, and you should try to understand the 
 When you prepared your samples on Sylt, you used barcoded forward primers in the amplification step. Remind yourself why you needed the barcodes. How does this relate to the data files you now have? What is the most likely difference between the two pairs of files (when the only difference in the file names is that one is L001 and the other L002)?
 Since we want to process all the data together, we can go ahead and combine the files using cat:
 
-    $ cat 4419_A_run634_TCAGACGA_S4_L001_R1_001.fastq.gz 4419_A_run634_TCAGACGA_S4_L002_R1_001.fastq.gz > combined.R1.fastq.gz
-    $ cat 4419_A_run634_TCAGACGA_S4_L001_R2_001.fastq.gz 4419_A_run634_TCAGACGA_S4_L002_R2_001.fastq.gz > combined.R2.fastq.gz
+    $ cat 4941_A_run684_GCGACCAT_S7_L001_R1_001.fastq.gz 4941_A_run684_GCGACCAT_S7_L002_R1_001.fastq.gz > combined.R1.fastq.gz
+    $ cat 4941_A_run684_GCGACCAT_S7_L001_R2_001.fastq.gz 4941_A_run684_GCGACCAT_S7_L002_R2_001.fastq.gz > combined.R2.fastq.gz
 
 ### 2.4 Demultiplexing reads and trimming primers
 Now we have all the reads together, we need to separate out which ones belong to which samples. We can combine this with trimming our forward and reverse primers using a program called cutadapt. First things first, let's look at the help menu:
@@ -71,21 +71,21 @@ Another interesting quirk of our data is that about 50% of the time the R1 and R
 Here we go! First make a directory for the demultiplexed reads, then find the correctly oriented reads
     
     $ mkdir demultiplexed
-    $ for i in ACGTAC ACTGCA AGAGTC AGCTGA CACAGT CAGTCA CATGAC CGATAT CGCGCG GACTAG GAGATC GATCGA; do
+    $ for i in TTACCGAC AGTGACCT TCGGATTC CAAGGTAC TCCTCATG GTCAGTCA CGAATACG TCTAGGAG CGCAACTA CGTATCTC GTACACCT CGGCATTA TCGTCTGA AGCCTATC CTGTACCA AGACCTTG AGGATAGC CCTTCCAT GTCCTTGA TGCGTAAC CACAGACT TTACGTGC CCAAGGTT CACGCAAT TTCCAGGT TCATCTCC GAGAGTAC GTCGTTAC GGAGGAAT AGGAACAC CAGTGCTT; do
     $   /bioinf/software/cutadapt/cutadapt-1.15_slv/bin/cutadapt -g ${i}CCTACGGGNGGCWGCAG -G GACTACHVGGGTATCTAATCC -e 0 -O 23 -j 8 --discard-untrimmed -o demultiplexed/${i}.R1.for.fastq.gz -p demultiplexed/${i}.R2.for.fastq.gz combined.R1.fastq.gz combined.R2.fastq.gz
     $ done
 
 Now we do the same, but with the input files the other way round:
 
     # note we also change the output file names so we don't overwrite what we just created
-    $ for i in ACGTAC ACTGCA AGAGTC AGCTGA CACAGT CAGTCA CATGAC CGATAT CGCGCG GACTAG GAGATC GATCGA; do
+    $ for i in TTACCGAC AGTGACCT TCGGATTC CAAGGTAC TCCTCATG GTCAGTCA CGAATACG TCTAGGAG CGCAACTA CGTATCTC GTACACCT CGGCATTA TCGTCTGA AGCCTATC CTGTACCA AGACCTTG AGGATAGC CCTTCCAT GTCCTTGA TGCGTAAC CACAGACT TTACGTGC CCAAGGTT CACGCAAT TTCCAGGT TCATCTCC GAGAGTAC GTCGTTAC GGAGGAAT AGGAACAC CAGTGCTT; do
     $   /bioinf/software/cutadapt/cutadapt-1.15_slv/bin/cutadapt -g ${i}CCTACGGGNGGCWGCAG -G GACTACHVGGGTATCTAATCC -e 0 -O 23 -j 8 --discard-untrimmed -o demultiplexed/${i}.R1.rev.fastq.gz -p demultiplexed/${i}.R2.rev.fastq.gz combined.R2.fastq.gz combined.R1.fastq.gz
     $ done
 
 Now we have a lot of files! Have a look in the `demultiplexed/` directory to see for yourself.
 Let's merge the ones that were the wrong way round and the ones that were the right way round.
 
-    $ for i in ACGTAC ACTGCA AGAGTC AGCTGA CACAGT CAGTCA CATGAC CGATAT CGCGCG GACTAG GAGATC GATCGA; do
+    $ for i in TTACCGAC AGTGACCT TCGGATTC CAAGGTAC TCCTCATG GTCAGTCA CGAATACG TCTAGGAG CGCAACTA CGTATCTC GTACACCT CGGCATTA TCGTCTGA AGCCTATC CTGTACCA AGACCTTG AGGATAGC CCTTCCAT GTCCTTGA TGCGTAAC CACAGACT TTACGTGC CCAAGGTT CACGCAAT TTCCAGGT TCATCTCC GAGAGTAC GTCGTTAC GGAGGAAT AGGAACAC CAGTGCTT; do
     $   cat demultiplexed/${i}.R1.for.fastq.gz demultiplexed/${i}.R1.rev.fastq.gz > demultiplexed/${i}.R1.fastq.gz
     $   cat demultiplexed/${i}.R2.for.fastq.gz demultiplexed/${i}.R2.rev.fastq.gz > demultiplexed/${i}.R2.fastq.gz
     $ done
