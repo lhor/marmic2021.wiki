@@ -1,6 +1,6 @@
 ## 1.1 - Data download
 
-Course data can be downloaded from the archive `/bioinf/transfer/marmic_NGS2020.tar.gz`. In house, everyone has two home directories where you can store and work on your data. One is `/home/your_username`, the other is `/bioinf/home/your_username`. In the `/home` directory you have 20 GB of fast SSD storage, and in `/bioinf/home` you have 250 GB of slower hard disk storage. For this practical, the data is sufficiently large that we need to be working in the `/bioinf/home` directory.
+Course data can be downloaded from the archive `/bioinf/transfer/marmic_NGS2021.tar.gz`. In house, everyone has two home directories where you can store and work on your data. One is `/home/your_username`, the other is `/bioinf/home/your_username`. In the `/home` directory you have 20 GB of fast SSD storage, and in `/bioinf/home` you have 250 GB of slower hard disk storage. For this practical, the data is sufficiently large that we need to be working in the `/bioinf/home` directory.
 
 To get the data for the course, first change to your `/bioinf/home/` directory. Before you download the data make sure you have enough storage in your home directory using the `df` command (~14 GB are needed). Then copy and paste the following `rsync` command. `rsync` efficiently transfers and synchronizes files across computer systems. Make sure you include the dot `.` at the end of the `rsync` command - this specifies the target location as the current directory (i.e. your home directory).
 Commands:
@@ -9,8 +9,8 @@ Commands:
 # don't forget to change your_username to your actual username
 $ cd /bioinf/home/your_username
 $ df -h /bioinf/home/your_username
-$ rsync -rv --bwlimit=10000 /bioinf/transfer/marmic_NGS2020.tar.gz . 
-$ tar -zxvf marmic_NGS2020.tar.gz
+$ rsync -rv --bwlimit=10000 /bioinf/transfer/marmic_NGS2021.tar.gz . 
+$ tar -zxvf marmic_NGS2021.tar.gz
 ```
 Course lectures can be downloaded from owncloud:
 https://owncloud.mpi-bremen.de/index.php/s/0uXHP24VVbBLBYm
