@@ -46,9 +46,10 @@ There's going to be a bunch of steps here, and you should try to understand the 
 ### 2.3 What data are we using?
 When you prepared your samples on Sylt, you used barcoded forward primers in the amplification step. Remind yourself why you needed the barcodes. How does this relate to the data files you now have? What is the most likely difference between the two pairs of files (when the only difference in the file names is that one is L001 and the other L002)?
 Since we want to process all the data together, we can go ahead and combine the files using cat:
-
-    $ cat 4941_A_run684_GCGACCAT_S7_L001_R1_001.fastq.gz 4941_A_run684_GCGACCAT_S7_L002_R1_001.fastq.gz > combined.R1.fastq.gz
-    $ cat 4941_A_run684_GCGACCAT_S7_L001_R2_001.fastq.gz 4941_A_run684_GCGACCAT_S7_L002_R2_001.fastq.gz > combined.R2.fastq.gz
+    
+    $ cd ../day_1
+    $ cat ../00.raw-data/4941_A_run684_GCGACCAT_S7_L001_R1_001.fastq.gz ../00.raw-data/4941_A_run684_GCGACCAT_S7_L002_R1_001.fastq.gz > combined.R1.fastq.gz
+    $ cat ../00.raw-data/4941_A_run684_GCGACCAT_S7_L001_R2_001.fastq.gz ../00.raw-data/4941_A_run684_GCGACCAT_S7_L002_R2_001.fastq.gz > combined.R2.fastq.gz
 
 ### 2.4 Demultiplexing reads and trimming primers
 Now we have all the reads together, we need to separate out which ones belong to which samples. We can combine this with trimming our forward and reverse primers using a program called cutadapt. First things first, let's look at the help menu:
