@@ -109,7 +109,8 @@ For now though, we're just going to use a (relatively) simple plotting function 
 # If you didn't make it to the plotting stage on Monday, start from here on Tuesday
 We're all going to start today by making some plots. Sorry if the full dada processing took too long and you didn't get to run it all yourself. If you didn't, all you missed was running some R code and inspecting big unwieldy tables. 
 Start by getting the full processed dada data:
-    
+
+    # you don't need this if you created these objects yourself already
     $ cp /bioinf/home/tfrancis/marmic2021/demultiplexed/seqtab_final.rds .
     $ cp /bioinf/home/tfrancis/marmic2021/demultiplexed/taxa_final.rds .
 
