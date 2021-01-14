@@ -103,7 +103,7 @@ To do this we'll use a different loop syntax in bash to allow us to use both the
     $  mv demultiplexed/${BARCODE}.R2.fastq.gz demultiplexed/${NAME}.R2.fastq.gz
     $ done
 
-Now take a look at your demultiplexed/ directory! :)
+Now take a look at your `demultiplexed/` directory! :)
 
 
 
