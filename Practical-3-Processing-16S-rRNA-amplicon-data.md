@@ -166,4 +166,4 @@ So the bit above creates the function called `plotTaxon()`, which we can then us
 
 Happy plotting!
 
-(Hint - try Desulfobacterota or Campilobacterota, or try changing the taxonomic level you view, to see what inferences you can make about your samples)
+(Hint - try Desulfobacterota (with reduced minimum abundance) or Campilobacterota, or try changing the taxonomic level you view, to see what inferences you can make about your samples)
