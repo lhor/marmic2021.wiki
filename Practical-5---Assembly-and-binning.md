@@ -54,6 +54,14 @@ $ marmic_NGS2020/software/MaxBin-2.2.4/run_MaxBin.pl -min_contig_length 1500 -th
 
 What did we get as an output from MaxBin? Try to run stats.sh on your bins like we did before for the assembly and see what you think of the output. Think about what we know and what we don’t know about these bins; we’ll talk more tomorrow about how we can check that we’ve recovered the genomes that were in the original dataset and how we can further investigate them.
 
+### Binning using PacBio assemblies
+
+#### steps
+```awk '{print $1"\t"$3}' assembly_info.txt|tail -n +2 >depth.Q.tsv```
+```run_MaxBin.pl -contig Q.contigs.fa -thread 10 -min_contig_length 1500 -abund depth.Q.tsv -out Q.maxbin```
+
+
+
 ## Anvi’o 
 For this part of the practical we'll start giving you fewer things to directly copy and paste, to get you working out how to run programs yourselves. Good luck!
 
