@@ -51,7 +51,7 @@ However, it is very likely you are interested in the Nonpareil curves for more t
 ?Nonpareil.set
 ```
 
-This function needs a metadata file that we already prepared for you:
+This function needs a metadata file that we already prepared for you: (Make sure the names here also match the names for the .npo files you just generated)
 
 ```
 File	Name	Col
