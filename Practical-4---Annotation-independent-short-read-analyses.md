@@ -144,3 +144,16 @@ $ software/KronaTools-2.7/bin/./ImportRDP.pl -o {sample}.tax.html -m 50 -c {samp
 ```
 Explore the taxonomic composition of the microbial communities from both metagenomic samples by opening the .html files. Which are the main differences between the metagenomic datasets? 
 
+### III. Extracting and Annotating 16S rRNA genes from PacBio metagenomic samples
+
+Now we are going to extract longer 16S rRNA gene sequences from PacBio HiFI metagenomic datasets. We are going to use a slightly different approach now. First, for detecting 16S rRNA gene sequences we are going to use [barrnap](https://github.com/tseemann/barrnap):
+```
+barrnap --threads 4 --kingdom bac Q.1.fa | grep "^##gff\\|;product=16S " > Q.ssu.gff
+```
+The output is a off file but it doesn't contain the .fasta file. For getting the actual sequences, we are going to use BedTools:
+
+```
+bedtools getfasta -name  -s -fi day_3/Q.1.fa -bed Q.ssu.gff -fo Q.ssu.all.fa
+```
+
+How many sequences did you get? what's the size distribution of genes?
