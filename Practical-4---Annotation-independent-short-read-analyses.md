@@ -90,7 +90,7 @@ MASH compares sequence similarity between metagenomes/genomes/transcriptomes etc
 Commands:<br>
 
 ```
-$ mash sketch -p 10  -s 1000 -o mash_reference *fa
+$ mash sketch -p 10  -s 1000 -o mash_reference *.1.fa
 ```
 
 Why is this first step necessary?
