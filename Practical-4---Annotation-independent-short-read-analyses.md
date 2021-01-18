@@ -144,7 +144,7 @@ $ software/KronaTools-2.7/bin/./ImportRDP.pl -o {sample}.tax.html -m 50 -c {samp
 ```
 Explore the taxonomic composition of the microbial communities from both metagenomic samples by opening the .html files. Which are the main differences between the metagenomic datasets? 
 
-### III. Extracting and Annotating 16S rRNA genes from PacBio metagenomic samples
+### IV. Extracting and Annotating 16S rRNA genes from PacBio metagenomic samples
 
 Now we are going to extract longer 16S rRNA gene sequences from PacBio HiFI metagenomic datasets. We are going to use a slightly different approach now. First, for detecting 16S rRNA gene sequences we are going to use [barrnap](https://github.com/tseemann/barrnap):
 ```
