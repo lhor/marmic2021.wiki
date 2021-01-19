@@ -2,11 +2,8 @@
 
 For the assembly of the metagenomic samples we are going to use megahit. Be sure to also check out other assemblers such as IDBA-ud and SPAdes.
 
-First, make sure it is available in your machine otherwise you can install it using conda:
+First, make sure it is available. It should be included in the marmic2021 conda environment:
 
-```
-$ conda install -c bioconda megahit
-```
 Or download the binaries directly from here:
 ```
 $ wget https://github.com/voutcn/megahit/releases/download/v1.2.9/MEGAHIT-1.2.9-Linux-x86_64-static.tar.gz
@@ -15,7 +12,7 @@ $ tar zvxf MEGAHIT-1.2.9-Linux-x86_64-static.tar.gz
 
 After the installation, explore the options available. First, we are going to assemble each metagenomic sample independently and also as a co-assembly depending on their sampling date or bloom stage.<br>
 
-Now we can run megahit as follows:
+Now we can run megahit as follows (for the Illumina samples G or H):
 
 ```
 $ megahit -m 0.2 -1 sample.1.fa -2 sample.2.fa -o $sample -t 8 --min-contig-len 500
@@ -26,14 +23,18 @@ Have a look at the stats, what are the N50 and L50 values? How many contigs do y
 
 | sample  | # of contigs  | N50 bp  | L50  | Assembly length bp  |  Longest contig bp |
 |---|---|---|---|---|---|
-| A  |107,056 |1,207 |20,978 |123,745,753 |196,947 |
-| B  |102,671 |1,425 |18,613 |127,203,921 |302,366 |
-| C  |98,971 |1,266 | 17,603|117,508,609 |130,990 |
-| D  |97,252 |1,289 | 17,639 |116,495,394 |333,015 |
-| E  |115,976 |1,174 |23,851 |130,800,867 |154,556 |
-| F  |98,865 |1,946 |12,635 |143,791,634 |191,902 |
-| ACF  |245,294|1,792|33,621|344,377,223|214,729|
-| BDE  |279,903|1,506|45,279|361,373,736|244,986|
+| G  | |  | | |
+| H | | | | | |
+| GH  | | | | | |
+
+Now, we will do a similar analysis but using the PacBio reads U and Q:
+
+| sample  | # of contigs  | N50 bp  | L50  | Assembly length bp  |  Longest contig bp |
+|---|---|---|---|---|---|
+| U  | |  | | |
+| Q | | | | | |
+| UQ  | | | | | |
+
 
 # Mapping and binning
  
