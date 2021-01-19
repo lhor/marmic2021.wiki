@@ -27,7 +27,13 @@ Have a look at the stats, what are the N50 and L50 values? How many contigs do y
 | H | | | | | |
 | GH  | | | | | |
 
-Now, we will do a similar analysis but using the PacBio reads U and Q:
+Now, we will do a similar analysis but using the PacBio reads U and Q. Since we are dealing with long reads, we are going to use the [Flye](https://github.com/fenderglass/Flye) assembler.
+
+```
+flye -t 8 --meta  --pacbio-hifi sample.1.fa  -o sample.pacbio
+```
+
+
 
 | sample  | # of contigs  | N50 bp  | L50  | Assembly length bp  |  Longest contig bp |
 |---|---|---|---|---|---|
