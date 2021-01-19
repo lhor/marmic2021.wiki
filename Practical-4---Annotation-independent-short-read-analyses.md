@@ -140,7 +140,7 @@ Explore the generated outputs. The .tsv files have a summarized taxonomical anno
 ### IV. Explore and analyze the annotation of the 16S rRNA gene fragments
 An easier approach to visualize the taxonomical annotations is to generate Krona charts that can be opened using any web browser. To generate these charts, use the following command:
 ```
-$ software/KronaTools-2.7/bin/./ImportRDP.pl -o {sample}.tax.html -m 50 -c {sample}.16SrRNA.tsv
+$ software/KronaTools-2.7/bin/./ImportRDP.pl -o {sample}.tax.html -c {sample}.16SrRNA.tsv
 ```
 Explore the taxonomic composition of the microbial communities from both metagenomic samples by opening the .html files. Which are the main differences between the metagenomic datasets? 
 
@@ -156,4 +156,4 @@ The output is a off file but it doesn't contain the .fasta file. For getting the
 bedtools getfasta -name  -s -fi day_3/Q.1.fa -bed Q.ssu.gff -fo Q.ssu.all.fa
 ```
 
-How many sequences did you get? what's the size distribution of genes?
+How many sequences did you get? what's the size distribution of genes? Do a taxonomic annotation and compare the results you get from both platforms.
