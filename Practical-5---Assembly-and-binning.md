@@ -27,7 +27,7 @@ Have a look at the stats, what are the N50 and L50 values? How many contigs do y
 | H | | | | | |
 | GH  | | | | | |
 
-Now, we will do a similar analysis but using the PacBio reads U and Q. Since we are dealing with long reads, we are going to use the [Flye](https://github.com/fenderglass/Flye) assembler.
+Now, we will do a similar analysis but using the PacBio reads U and Q. Since we are dealing with long reads, we are going to use the [Flye](https://github.com/fenderglass/Flye) assembler. Each library should take ~25 minutes to run.
 
 ```
 flye -t 8 --meta  --pacbio-hifi sample.1.fa  -o sample.pacbio
