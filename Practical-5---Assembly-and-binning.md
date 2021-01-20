@@ -129,7 +129,7 @@ Then map:
 
 **Step 5:** merge your profiles with `anvi-merge`
 
-**Step 6:** import your maxbin results with `anvi-import-collection`. If you're using an Illumina assembly, this requires a bit of effort, since your maxbin results use only part of the old format headers, which won't match the reformatted headers in the anvi'o database. We'll fix this now.  
+**Step 6:** import your maxbin results with `anvi-import-collection`. If you're using an Illumina assembly this requires a bit of effort, since your maxbin results use only part of the old format headers, which won't match the reformatted headers in the anvi'o database. We'll fix this now. If you're using a PacBio assembly, skip to the line in bold below where it says to start again. 
 
 First extract the headers from your **original** `megahit` output (headers not formatted):
 
@@ -145,7 +145,9 @@ Then use this `awk` loop to replace the headers in your bins with the headers fr
     # the awk line is searching for the first field in the assembly header file 
     # (i.e. the old fasta header in the maxbin bins), 
     # and replacing with the new simplified header.
- 
+
+**start from here if you're using a PacBio assembly**
+
 To make the `binning_results.txt` file for importing to anvi'o, use this little `awk` loop over your newly renamed maxbin bins directory:
 
     $ for i in *new-header.fasta; do
