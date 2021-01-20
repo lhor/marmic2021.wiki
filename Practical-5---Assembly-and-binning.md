@@ -142,7 +142,9 @@ Then use this `awk` loop to replace the headers in your bins with the headers fr
     $   awk -F"\t" 'FNR==NR{a[$1]=$2;next}{if ($0 in a) print a[$0]; else print $0}' assembly_headers.txt $i > $NAME.new-header.fasta  
     $ done
 
-    # the awk line is searching for the first field in the assembly header file (i.e. the old fasta header in the maxbin bins, and replacing with the new simplified header).
+    # the awk line is searching for the first field in the assembly header file 
+    # (i.e. the old fasta header in the maxbin bins), 
+    # and replacing with the new simplified header.
  
 To make the `binning_results.txt` file for importing to anvi'o, use this little `awk` loop over your newly renamed maxbin bins directory:
 
