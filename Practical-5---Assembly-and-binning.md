@@ -92,7 +92,7 @@ $ conda install -y diamond=0.9.14
 ```
 Activate anvio and run setup and tests:
 ```
-$ conda activate anvio-6.1
+# conda activate anvio-6.1
 $ anvi-setup-scg-databases
 $ anvi-self-test --suite mini
 ```
