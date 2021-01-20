@@ -151,7 +151,7 @@ Then use this `awk` loop to replace the headers in your bins with the headers fr
 To make the `binning_results.txt` file for importing to anvi'o, use this little `awk` loop over your newly renamed maxbin bins directory (remove the `new-header` part for PacBio assemblies):
 
     $ for i in *new-header.fasta; do
-    $   NAME=$(echo $i | sed 's/.new-header.fasta//;s/\./_/')
+    $   NAME=$(echo $i | sed 's/.new-header.fasta//;s/\./_/g')
     $   awk -v bin=$NAME '/>/ { print $1 "\t" bin }' $i  
     $ done | sed 's/>//' > binning_results.txt
 
