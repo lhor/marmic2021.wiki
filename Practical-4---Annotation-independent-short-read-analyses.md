@@ -1,4 +1,4 @@
-Activate conda marmic2021 and make sure Nonpareil can be executed and investigate the available options. For now, we are going to run Nonpareil using *the forward read only*. If for some reason, nonpareil doesn't work for you, please follow the instructions at the end of the document.<br>
+Activate conda marmic2021 and make sure Nonpareil can be executed and investigate the available options. For now, we are going to run Nonpareil using **the forward read only**. If for some reason, nonpareil doesn't work for you, please follow the instructions at the end of the document.<br>
 
 To run nonpareil:
 
