@@ -99,7 +99,7 @@ $ anvi-self-test --suite mini
 The self-test might fail if it can't locate the web browser, but that's ok.
 ### Anvi'o tutorial
 
-**Step 1:** Select one assembly you want to investigate (one of the cross-assemblies might be good) and use `anvi-script-reformat-fasta` to set the minimum contig length to 1500 base pairs. If you're using a megahit assembly, you'll need the `--simplify-headers` option.
+**Step 1:** Select one assembly you want to investigate (one of the cross-assemblies might be good) and use `anvi-script-reformat-fasta` to set the minimum contig length to 2500 base pairs. If you're using a megahit assembly, you'll need the `--simplify-headers` option.
 
 Next use `anvi-gen-contigs-database` to create the anvi'o contigs database
 
