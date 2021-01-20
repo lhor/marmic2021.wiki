@@ -148,19 +148,19 @@ Then use this `awk` loop to replace the headers in your bins with the headers fr
 
 **Step 6 starts from here if you're using a PacBio assembly**
 
-First we need to make sure the `maxbin` bins don't include errant contigs not present in our anvi'o database:
-
-    # this line is looking for contig names in the assembly with anvi'o formatted
-    # headers, and taking only those ones from our binning_results.txt file
-    
-    $ grep '>' $ASSEMBLY | while read line; do grep $line binning_results.txt >> correct_binning_results.txt; done
-
 To make the `binning_results.txt` file for importing to anvi'o, use this little `awk` loop over your newly renamed maxbin bins directory (remove the `new-header` part for PacBio assemblies):
 
     $ for i in *new-header.fasta; do
     $   NAME=$(echo $i | sed 's/.new-header.fasta//;s/\./_/')
     $   awk -v bin=$NAME '/>/ { print $1 "\t" bin }' $i  
     $ done | sed 's/>//' > binning_results.txt
+
+Now we need to make sure the `maxbin` bins don't include errant contigs not present in our anvi'o database:
+
+    # this line is looking for contig names in the assembly with anvi'o formatted
+    # headers, and taking only those ones from our binning_results.txt file
+    
+    $ grep '>' $ASSEMBLY | while read line; do grep $line binning_results.txt >> correct_binning_results.txt; done
 
 Now use `anvi-import-collection`; you'll need to use the `--contigs-mode` flag.
 
