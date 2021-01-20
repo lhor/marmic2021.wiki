@@ -99,13 +99,15 @@ $ anvi-self-test --suite mini
 The self-test might fail if it can't locate the web browser, but that's ok.
 ### Anvi'o tutorial
 
-Step 1: Select one assembly you want to investigate (one of the cross-assemblies might be good) and use `anvi-script-reformat-fasta` to set the minimum contig length to 1500 base pairs. If you're using a megahit assembly, you'll need the `--simplify-headers` option.
+**Step 1:** Select one assembly you want to investigate (one of the cross-assemblies might be good) and use `anvi-script-reformat-fasta` to set the minimum contig length to 1500 base pairs. If you're using a megahit assembly, you'll need the `--simplify-headers` option.
 
 Next use `anvi-gen-contigs-database` to create the anvi'o contigs database
 
-Step 2: look for single-copy genes with `anvi-run-hmms`, then assign taxonomy to them with `anvi-run-scg-taxonomy`. (Use 8 threads to speed both up).  
+**Step 2:** look for single-copy genes with `anvi-run-hmms`, then assign taxonomy to them with `anvi-run-scg-taxonomy`. (Use 8 threads to speed both up).  
 
-Step 3: map reads from the six single metagenomes A-F to your chosen assembly using bbmap (try a loop round all 5 lines of code to make this process easier):
+**Step 3:** map reads from the four single metagenomes to your chosen assembly. 
+
+For the Illumina reads we'll be using bbmap (try a loop round all 5 lines of code to make this process easier):
     
     $ bbmap.sh ref=$ASSEMBLY in=$READS.1.fa in2=$READS.2.fa outm=$READS.vs.$ASSEMBLY.bam threads=8 nodisk=t minid=0.99 idfilter=0.97 fast=t
     $ samtools faidx $ASSEMBLY
@@ -113,11 +115,21 @@ Step 3: map reads from the six single metagenomes A-F to your chosen assembly us
     $ samtools index $READS.vs.$ASSEMBLY.sorted.bam
     $ rm $READS.vs.$ASSEMBLY.bam
 
-Step 4: use `anvi-profile` to profile your `.bam` files. This will require a loop, and you should speed things up by using 8 threads. This step takes maybe 25 mins, so feel free to take a break.
+For the PacBio reads, we'll map with pbmm2.
 
-Step 5: merge your profiles with `anvi-merge`
+First, install it:
 
-Step 6: import your maxbin results with `anvi-import-collection`. This requires a bit of effort, since your maxbin results use only part of the old format headers, which won't match the reformatted headers in the anvi'o database. You can use the `sed` command from before to format your maxbin collection file you'll import.  
+    $ conda install -c bioconda pbmm2
+
+Then map:
+
+    $ pbmm2 align $ASSEMBLY $READS $READS.vs.$ASSEMBLY.sorted.bam --sort -j 8 -J 4
+
+**Step 4:** use `anvi-profile` to profile your `.bam` files. This will require a loop, and you should speed things up by using 8 threads. This step takes maybe 25 mins, so feel free to take a break.
+
+**Step 5:** merge your profiles with `anvi-merge`
+
+**Step 6:** import your maxbin results with `anvi-import-collection`. This requires a bit of effort, since your maxbin results use only part of the old format headers, which won't match the reformatted headers in the anvi'o database. You can use the `sed` command from before to format your maxbin collection file you'll import.  
 
 First extract the headers from your `megahit` output:
 
@@ -142,15 +154,16 @@ To make the `binning_results.txt` file for importing to anvi'o, use this little 
 
 At the import step, you need to use the `--contigs-mode` flag.
 
-Step 7: visualise your maxbin results with `anvi-refine`
+**Step 7:** visualise your maxbin results with `anvi-refine`
 
-To do step 7 you need to open chrome or firefox, then go to the web address for your linux-desktop: (change X to your own linux desktop machine)<br>
+To do step 7 you need to open chrome or firefox, then go to the web address for your linux-desktop: (change X to your own linux desktop machine)
 
 ```
 http://linux-desktop-X.mpi-bremen.de:8080
 ```
 
-Step 8: use `anvi-summarize` to summarise your refined bin collection - now you have all the information you need about your bins :)
+**Step 8:** use `anvi-summarize` to summarise your refined bin collection - now you have all the information you need about your bins :)
+
+**Totally optional step 9:** repeat the whole thing for an assembly from the opposite sequencing platform from the one you just analysed, and compare the quality of the MAGs you got out.
 
 For more info on the anvi'o metagenomic workflow, see: http://merenlab.org/2016/06/22/anvio-tutorial-v2/ 
-
