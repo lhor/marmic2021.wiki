@@ -129,11 +129,11 @@ Then map:
 
 **Step 5:** merge your profiles with `anvi-merge`
 
-**Step 6:** import your maxbin results with `anvi-import-collection`. This requires a bit of effort, since your maxbin results use only part of the old format headers, which won't match the reformatted headers in the anvi'o database. You can use the `sed` command from before to format your maxbin collection file you'll import.  
+**Step 6:** import your maxbin results with `anvi-import-collection`. If you're using an Illumina assembly, this requires a bit of effort, since your maxbin results use only part of the old format headers, which won't match the reformatted headers in the anvi'o database. We'll fix this now.  
 
-First extract the headers from your `megahit` output:
+First extract the headers from your **original** `megahit` output (headers not formatted):
 
-    $ grep '>' final.contigs.fa > assembly_headers.txt
+    $ grep '>' $ORIGINALASSEMBLY | awk '{ print $0 "\t" ">c_" sprintf("%012d", NR) }' > assembly_headers.txt
 
 Then use this `awk` loop to replace the headers in your bins with the headers from your assembly:
 
