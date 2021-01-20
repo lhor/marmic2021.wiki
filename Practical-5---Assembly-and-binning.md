@@ -15,7 +15,7 @@ After the installation, explore the options available. First, we are going to as
 Now we can run megahit as follows (for the Illumina samples G or H):
 
 ```
-$ megahit -m 0.2 -1 sample.1.fa -2 sample.2.fa -o $sample -t 8 --min-contig-len 500 --k-list 59,79,99,119,141
+$ megahit -m 0.2 -1 sample.1.fa -2 sample.2.fa -o $sample -t 8 --min-contig-len 500 --k-list 79,99,119,141
 ```
 The assembly of independent samples should take ~ 1hr. Once you have an assembly, you can use the stats.sh program from bbmap (/bioinf/software/bbmap) on the contigs file to get some basic information about it. We are also going to test co-assemblies. How would you do the co-assembly of metagenomic samples?<br>
 
