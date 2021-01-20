@@ -1,26 +1,6 @@
-## bashrc
-    
-    nano .bashrc
+Activate conda marmic2021 and make sure Nonpareil can be executed and investigate the available options. For now, we are going to run Nonpareil using *the forward read only*. If for some reason, nonpareil doesn't work for you, please follow the instructions at the end of the document.<br>
 
-add at end of profile:
-
-    export http_proxy=http://webproxy.mpi-bremen.de:3128
-    export https_proxy=https://webproxy.mpi-bremen.de:3128
-
-## Nonpareil
-
-
-
-If [Nonpareil](https://github.com/lmrodriguezr/nonpareil) is not already available, install it using conda:
-
-```
-$ conda config --add channels defaults
-$ conda config --add channels conda-forge
-$ conda config --add channels bioconda
-$ conda install nonpareil
-```
-
-Activate conda and make sure Nonpareil can be executed and investigate the available options. For now, we are going to run Nonpareil as (use the forward read only):<br>
+To run nonpareil:
 
 ```
 $ nonpareil -s sample-name.fa -T kmer -f fasta -b sample-name -t 10
@@ -157,3 +137,27 @@ bedtools getfasta -name  -s -fi day_3/Q.1.fa -bed Q.ssu.gff -fo Q.ssu.all.fa
 ```
 
 How many sequences did you get? what's the size distribution of genes? Do a taxonomic annotation and compare the results you get from both platforms.
+
+### If nonpareil doesn't work for you...
+
+Please follow the instructions below to install it using Conda:
+
+## bashrc
+    
+    nano .bashrc
+
+add at end of profile:
+
+    export http_proxy=http://webproxy.mpi-bremen.de:3128
+    export https_proxy=https://webproxy.mpi-bremen.de:3128
+
+## Nonpareil
+
+If [Nonpareil](https://github.com/lmrodriguezr/nonpareil) is not already available, install it using conda:
+
+```
+$ conda config --add channels defaults
+$ conda config --add channels conda-forge
+$ conda config --add channels bioconda
+$ conda install nonpareil
+```
