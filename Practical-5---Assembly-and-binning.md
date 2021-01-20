@@ -105,7 +105,7 @@ Next use `anvi-gen-contigs-database` to create the anvi'o contigs database
 
 **Step 2:** look for single-copy genes with `anvi-run-hmms`, then assign taxonomy to them with `anvi-run-scg-taxonomy`. (Use 8 threads to speed both up).  
 
-**Step 3:** map reads from the four single metagenomes to your chosen assembly. Keep an eye on where your read and assembly files are and make sure you include the paths!
+**Step 3:** map reads from the four single metagenomes to your chosen assembly (if you simplified the headers, you need to use this assembly file not the original!). Keep an eye on where your read and assembly files are and make sure you include the paths!
 
 For the Illumina reads we'll be using bbmap (try a loop round all 5 lines of code to make this process easier):
     
