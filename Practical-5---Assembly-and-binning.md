@@ -160,7 +160,7 @@ Now we need to make sure the `maxbin` bins don't include errant contigs not pres
     # this line is looking for contig names in the assembly with anvi'o formatted
     # headers, and taking only those ones from our binning_results.txt file
     
-    $ grep '>' $ASSEMBLY | while read line; do grep $line binning_results.txt >> correct_binning_results.txt; done
+    $ grep '>' $ASSEMBLY | sed 's/>//' | while read line; do grep $line binning_results.txt >> correct_binning_results.txt; done
 
 Now use `anvi-import-collection`; you'll need to use the `--contigs-mode` flag.
 
