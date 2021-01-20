@@ -79,7 +79,10 @@ Feel free to explore the anvi’o documentation (it’s really helpful) on the a
 http://merenlab.org/software/anvio/
 ```
 ### Installation
-Get anvio:
+We're going to install a slightly older version of anvi'o, because the latest version was a huge update that makes installation a nightmare. So in future just remember if you are going to use it that it's actively maintained and newer versions will be made available every 6-12 months or so.
+So **make sure you follow these installation instructions, and not the ones on the anvi'o website**
+
+Get anvi'o:
 ```
 $ conda update conda
 $ conda create -n anvio-6.1 python=3.6
