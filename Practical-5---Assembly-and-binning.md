@@ -133,7 +133,7 @@ Then map:
 
 First extract the headers from your **original** `megahit` output (headers not formatted):
 
-    $ grep '>' $ORIGINALASSEMBLY | awk '{ print $0 "\t" ">c_" sprintf("%012d", NR) }' > assembly_headers.txt
+    $ grep '>' $ORIGINALASSEMBLY | sed 's/ .*//' | awk '{ print $0 "\t" ">c_" sprintf("%012d", NR) }' > assembly_headers.txt
 
 Then use this `awk` loop to replace the headers in your bins with the headers from your assembly:
 
