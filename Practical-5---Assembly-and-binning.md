@@ -146,9 +146,9 @@ Then use this `awk` loop to replace the headers in your bins with the headers fr
     # (i.e. the old fasta header in the maxbin bins), 
     # and replacing with the new simplified header.
 
-**start from here if you're using a PacBio assembly**
+**Step 6 starts from here if you're using a PacBio assembly**
 
-To make the `binning_results.txt` file for importing to anvi'o, use this little `awk` loop over your newly renamed maxbin bins directory:
+To make the `binning_results.txt` file for importing to anvi'o, use this little `awk` loop over your newly renamed maxbin bins directory (remove the `new-header` part for PacBio assemblies):
 
     $ for i in *new-header.fasta; do
     $   NAME=$(echo $i | sed 's/.new-header.fasta//;s/\./_/')
