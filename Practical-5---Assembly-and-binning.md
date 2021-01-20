@@ -10,12 +10,12 @@ $ wget https://github.com/voutcn/megahit/releases/download/v1.2.9/MEGAHIT-1.2.9-
 $ tar zvxf MEGAHIT-1.2.9-Linux-x86_64-static.tar.gz
 ```
 
-After the installation, explore the options available. First, we are going to assemble each metagenomic sample independently and also as a co-assembly depending on their sampling date or bloom stage.<br>
+After the installation, explore the options available. First, we are going to assemble each metagenomic sample independently and also as a co-assembly. In order to make this step a bit faster, we are going to ask Megahit to only use the following k-mer sizes: 59,79,99,119,141. During normal/extended analyses, I'd recommend use a wider range of k-mer sizes, e.g., default values.<br>
 
 Now we can run megahit as follows (for the Illumina samples G or H):
 
 ```
-$ megahit -m 0.2 -1 sample.1.fa -2 sample.2.fa -o $sample -t 8 --min-contig-len 500
+$ megahit -m 0.2 -1 sample.1.fa -2 sample.2.fa -o $sample -t 8 --min-contig-len 500 --k-list 59,79,99,119,141
 ```
 The assembly of independent samples should take ~ 1hr. Once you have an assembly, you can use the stats.sh program from bbmap (/bioinf/software/bbmap) on the contigs file to get some basic information about it. We are also going to test co-assemblies. How would you do the co-assembly of metagenomic samples?<br>
 
