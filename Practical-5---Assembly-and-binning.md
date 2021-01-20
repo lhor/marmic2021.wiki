@@ -85,7 +85,6 @@ We're going to install a slightly older version of anvi'o, because the latest ve
 
 Get anvi'o:
 ```
-$ conda update conda
 $ conda create -n anvio-6.1 python=3.6
 $ conda activate anvio-6.1
 $ conda install -y -c conda-forge -c bioconda anvio=6.1
