@@ -33,8 +33,6 @@ Now, we will do a similar analysis but using the PacBio reads U and Q. Since we 
 flye -t 8 --meta  --pacbio-hifi sample.1.fa  -o sample.pacbio
 ```
 
-
-
 | sample  | # of contigs  | N50 bp  | L50  | Assembly length bp  |  Longest contig bp |
 |---|---|---|---|---|---|
 | U  | |  | | |
@@ -59,15 +57,18 @@ $ marmic_NGS2020/software/MaxBin-2.2.4/run_MaxBin.pl -min_contig_length 1500 -th
 ```
 ... and the reads we used for the assembly. Don’t use more than 8 threads.<br>
 
-What did we get as an output from MaxBin? Try to run stats.sh on your bins like we did before for the assembly and see what you think of the output. Think about what we know and what we don’t know about these bins; we’ll talk more tomorrow about how we can check that we’ve recovered the genomes that were in the original dataset and how we can further investigate them.
-
 ### Binning using PacBio assemblies
 
-#### steps
-```awk '{print $1"\t"$3}' assembly_info.txt|tail -n +2 >depth.Q.tsv```
-```run_MaxBin.pl -contig Q.contigs.fa -thread 10 -min_contig_length 1500 -abund depth.Q.tsv -out Q.maxbin```
+Bowtie2 was not designed to be used with long reads. This means that we need to provide the sequencing depth for each contig to MaxBin. Ideally, we would use programs such as [pbmm2](https://github.com/PacificBiosciences/pbmm2/),from PacBio BioSciences, designed to be used with long reads. Just to make calculations easier for this practical session, we are going to use the sequencing depth determined by Flye during the assembly. If you are reading this after this class is over and you'd like to use MaxBin for binning of PacBio-generated contigs, I'd strongly suggest you to use pbmm2 for sequencing depth calculations. Ask Coto or Ben anytime ;). Thus, we are going to extract the mapping data from the generated files as (for example, sample Q:
+```
+awk '{print $1"\t"$3}' assembly_info.txt|tail -n +2 >depth.Q.tsv
+```
+Then run maxbin as usual but providing the file we just generated:
 
-
+```
+run_MaxBin.pl -contig Q.contigs.fa -thread 10 -min_contig_length 1500 -abund depth.Q.tsv -out Q.maxbin
+```
+What did we get as an output from MaxBin? Try to run stats.sh on your bins like we did before for the assembly and see what you think of the output. Think about what we know and what we don’t know about these bins; we’ll talk more tomorrow about how we can check that we’ve recovered the genomes that were in the original dataset and how we can further investigate them.
 
 ## Anvi’o 
 For this part of the practical we'll start giving you fewer things to directly copy and paste, to get you working out how to run programs yourselves. Good luck!
