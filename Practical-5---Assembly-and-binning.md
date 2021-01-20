@@ -125,7 +125,7 @@ Then map:
 
     $ pbmm2 align $ASSEMBLY $READS $READS.vs.$ASSEMBLY.sorted.bam --sort -j 8 -J 4
 
-**Step 4:** use `anvi-profile` to profile your `.bam` files. This will require a loop, and you should speed things up by using 8 threads. This step takes maybe 25 mins, so feel free to take a break.
+**Step 4:** use `anvi-profile` to profile your `.bam` files. This will require a loop, and you should speed things up by using 8 threads. This step takes maybe 25 mins, so feel free to take a break. You can speed things up with the `--skip-SNV-profiling` flag.
 
 **Step 5:** merge your profiles with `anvi-merge`
 
