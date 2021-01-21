@@ -55,7 +55,7 @@ Next you can run MaxBin. Use
 ```
 $ marmic_NGS2021/software/MaxBin-2.2.4/run_MaxBin.pl -min_contig_length 1500 -thread 8
 ```
-... and the reads we used for the assembly. Don’t use more than 8 threads.<br>
+... and the reads we used for the assembly. Don’t use more than 8 threads. Using these settings the binning step should take ~20 m.<br>
 
 ### Binning using PacBio assemblies
 
