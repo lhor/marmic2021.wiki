@@ -93,4 +93,4 @@ To setup the environment please do:
 ```
 conda env create -f marmic2021.yml
 ```
-and voilà! If everything worked well you are golden, happy computing!
+and voilà! If everything went well you are golden, happy computing!
