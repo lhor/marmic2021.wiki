@@ -84,3 +84,13 @@ Then run the installer:
 
 You will be asked a couple of questions, and you should say yes to them.
 By default conda activates the (base) environment. Right now we'll stick to that.
+
+## 1.4 The official conda environment for this year
+
+For the first time we are going to use a conda environment specially design for this class. This environment is just a compilation of the programs not available at the MPI servers but that are useful for the activities of this week (and it will make our life easier :) <br>
+
+To setup the environment please do:
+```
+conda env create -f marmic2021.yml
+```
+and voilà! If everything worked well you are golden, happy computing!
