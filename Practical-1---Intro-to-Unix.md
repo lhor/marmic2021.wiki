@@ -84,6 +84,9 @@ Then run the installer:
 
 You will be asked a couple of questions, and you should say yes to them.
 By default conda activates the (base) environment. Right now we'll stick to that.
+Next, restart your terminal to activate conda, and run
+
+    $ conda config --set auto_activate_base false
 
 ## 1.4 The official conda environment for this year
 
