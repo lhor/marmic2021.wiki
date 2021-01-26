@@ -68,7 +68,7 @@ Complete the following table using the sample name, average coverage (C), LR, LR
 
 MASH compares sequence similarity between metagenomes/genomes/transcriptomes etc. The output is ‘Mash distance’ between two sequence sets. A higher value indicates that two sets of sequences are less similar to one another. Here we’ll compare six metagenomic datasets from samples collected at different times in 2011 at Helgoland, sequenced with Illumina. The date format is YYYYMMDD. The mash help menus aren’t all that intuitive so I’ve given you just a set of commands to use but feel free to look at the help menus if you’re interested.
 Commands:<br>
-
+** Please run mash from the software folder** (you need to exit the marmmic2021 environment)
 ```
 $ mash sketch -p 10  -s 1000 -o mash_reference *.1.fa
 ```
