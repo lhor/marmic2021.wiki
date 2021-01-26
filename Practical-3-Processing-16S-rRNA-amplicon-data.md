@@ -116,7 +116,7 @@ Start by getting the full processed dada data:
 
 Then R 
 
-    $ /home/tfrancis/miniconda3/bin/R
+    $ R
 
 load the data:
 
