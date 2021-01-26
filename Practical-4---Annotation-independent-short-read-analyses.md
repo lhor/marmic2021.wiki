@@ -126,7 +126,7 @@ Explore the taxonomic composition of the microbial communities from both metagen
 
 ### IV. Extracting and Annotating 16S rRNA genes from PacBio metagenomic samples
 
-Now we are going to extract longer 16S rRNA gene sequences from PacBio HiFI metagenomic datasets **(samples Q and U)**. We are going to use a slightly different approach now. First, for detecting 16S rRNA gene sequences we are going to use [barrnap](https://github.com/tseemann/barrnap):
+Now we are going to extract longer 16S rRNA gene sequences from PacBio HiFI metagenomic datasets **(samples Q and U located in day_3 folder)**. We are going to use a slightly different approach now. First, for detecting 16S rRNA gene sequences we are going to use [barrnap](https://github.com/tseemann/barrnap):
 ```
 barrnap --threads 4 --kingdom bac Q.1.fa | grep "^##gff\\|;product=16S " > Q.ssu.gff
 ```
