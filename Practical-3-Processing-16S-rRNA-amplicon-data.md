@@ -106,7 +106,7 @@ Now that we have these outputs, we need to make them useful! One way to do that 
 
 For now though, we're just going to use a (relatively) simple plotting function to inspect the sequence diversity in our samples. If you get bored you can try and puzzle through what the plot function is doing and start changing things. But if you're not bothered, you still get some nice plots :) 
 
-# If you didn't make it to the plotting stage on Monday, start from here on Tuesday
+# Start from here on Tuesday
 We're all going to start today by making some plots. Sorry if the full dada processing took too long and you didn't get to run it all yourself. If you didn't, all you missed was running some R code and inspecting big unwieldy tables. 
 Start by getting the full processed dada data:
 
