@@ -118,6 +118,9 @@ Then get R with conda:
 
     $ conda install -c r r
     $ conda install -c r r-essentials
+    
+    # then start R
+    $ R
 
 load the data:
 
