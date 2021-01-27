@@ -51,7 +51,7 @@ Copy and run the following command:
 ```
 $ export PATH=/bioinf/software/fraggenescan/fraggenescan-1.19:/bioinf/software/bowtie2/bowtie2-2.2.4:/bioinf/software/idba/idba-1.1.1/bin:/bioinf/software/hmmer/hmmer-3.1b2/bin:$PATH
 ```
-Next you can run MaxBin. Use 
+Next you can run MaxBin for samples **G** or **H**. Use 
 
 ```
 $ marmic_NGS2021/software/MaxBin-2.2.4/run_MaxBin.pl -min_contig_length 1500 -thread 8
