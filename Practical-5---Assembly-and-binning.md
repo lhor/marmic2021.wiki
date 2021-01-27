@@ -19,7 +19,7 @@ Now we can run megahit as follows (for the Illumina samples G or H):
 ```
 $ megahit -m 0.2 -1 sample.1.fa -2 sample.2.fa -o $sample -t 8 --min-contig-len 500 
 ```
-The assembly of independent samples should take ~ 1.5hr. Once you have an assembly, you can use the stats.sh program from bbmap (/bioinf/software/bbmap) on the contigs file to get some basic information about it. We are also going to test co-assemblies. How would you do the co-assembly of metagenomic samples?<br>
+The assembly of independent samples should take ~ 1.5hr. Once you have an assembly, you can use the stats.sh program from bbmap (/bioinf/software/bbmap) on the contigs file to get some basic information about it. <br>
 
 Have a look at the stats, what are the N50 and L50 values? How many contigs do you have? What’s the total length of the assembly? Put your results in the table below and we can compare.
 
@@ -27,7 +27,7 @@ Have a look at the stats, what are the N50 and L50 values? How many contigs do y
 |---|---|---|---|---|---|
 | G  | |  | | |
 | H | | | | | |
-| GH  | | | | | |
+
 
 Now, we will do a similar analysis but using the PacBio reads U and Q. Since we are dealing with long reads, we are going to use the [Flye](https://github.com/fenderglass/Flye) assembler. Each library should take ~25 minutes to run.
 
@@ -39,7 +39,6 @@ flye -t 8 --meta  --pacbio-hifi sample.1.fa  -o sample.pacbio
 |---|---|---|---|---|---|
 | U  | |  | | |
 | Q | | | | | |
-| UQ  | | | | | |
 
 
 # Mapping and binning
