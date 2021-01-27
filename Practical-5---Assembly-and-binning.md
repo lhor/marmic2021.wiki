@@ -1,5 +1,7 @@
 # Assembly
 
+Before we start, we are going to quickly inspect the length distribution for the reads coming from Illumina and PacBio sequencers. I added a new script in `/bioinf/transfer/marmic_NGS2021/software` called `FastA.N50.pl`. It's not the most efficient methodology to measure read lengths from big metagenomic libraries but it works for now. What can you tell about the length distribution between the samples? what's the average read length?
+
 For the assembly of the metagenomic samples we are going to use megahit. Be sure to also check out other assemblers such as IDBA-ud and SPAdes.
 
 First, make sure it is available. It should be included in the marmic2021 conda environment:
