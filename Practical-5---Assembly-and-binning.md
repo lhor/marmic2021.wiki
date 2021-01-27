@@ -116,7 +116,13 @@ For the Illumina reads we'll be using bbmap (try a loop round all 5 lines of cod
     $ samtools index $READS.vs.$ASSEMBLY.sorted.bam
     $ rm $READS.vs.$ASSEMBLY.bam
 
-For the PacBio reads, we'll map with pbmm2:
+For the PacBio reads, we'll map with pbmm2.
+
+First, install it in our anvio environment:
+
+    $ conda install -y -c bioconda pbmm2
+
+Then map:
 
     $ pbmm2 align $ASSEMBLY $READS $READS.vs.$ASSEMBLY.sorted.bam --sort -j 8 -J 4
 
