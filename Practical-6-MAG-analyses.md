@@ -2,25 +2,11 @@
 
 One way of checking the quality of your bins is to look at the presence/absence/duplication of single-copy marker genes in the respective bins. There are several sets of single-copy marker genes used by different programs. Today we will show you an example using the program checkM. A nice feature of checkM is that in addition to the estimation of completeness and contamination it will place your bins in a reference phylogenomic tree. From that, you will directly get information about the approximate taxonomic classification of your bins. Unfortunately, checkM is not easy to install but it is almost installed in the servers. We need to add a bit more files to make it work first. We first need to download the database to a local folder. MAKE SURE you are in a folder with enough space for the database and for a bunch of files that we will be generating.<br>
 
-~~First, let's download the database from the source:
-```
-$ wget https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz
-
-$ tar xzvf checkm_data_2015_01_16.tar.gz
-```
-Next create a python 2.7 environment:
-
-    $ conda create -n py27 python=2.7
-    $ conda activate py27
-    $ conda install -c bioconda checkm-genome
-
-After the files are unpacked, you need to tell checkM that you have the database available:
+First, go to your marmic2021 environment and get checkm:
 
 ```
-$ checkm data setRoot <database location>~~
+$ conda install -c bioconda checkm-genome 
 ```
-
-***
 
 If everything went well you should be able to run checkM on your generated bins using a command like the one below. Please select no more than 20 MAGs so you don't have to wait forever.
 
