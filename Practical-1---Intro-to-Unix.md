@@ -12,7 +12,7 @@ $ df -h /bioinf/home/your_username
 $ rsync -rv --bwlimit=10000 /bioinf/transfer/marmic_NGS2021.tar.gz . 
 $ tar -zxvf marmic_NGS2021.tar.gz
 ```
-Course lectures can be downloaded from owncloud: https://owncloud.mpi-bremen.de/index.php/s/J2BgrZ5wIp94oja
+Course lectures can be downloaded from owncloud: https://owncloud.mpi-bremen.de/index.php/s/hHY9LYYLrOwmzeo
 
 
 ## 1.2 - Intro to Unix
